@@ -36,8 +36,18 @@ export async function enviarEmail(para: string, assunto: string, html: string, v
       html: `<div style="font:15px/1.6 -apple-system,Segoe UI,sans-serif;color:#151515;max-width:520px">${html}<p style="color:#777;font-size:13px;margin-top:32px">${nomeSistema}</p></div>`,
     }),
     signal: AbortSignal.timeout(15_000),
+    // Redirecionar é sinal de URL errada (o painel manda para /login); não seguir evita um falso "enviado".
+    redirect: "manual",
   });
-  if (!resp.ok) throw new Error(`${p.nome} respondeu ${resp.status}: ${(await resp.text()).slice(0, 200)}`);
+  const corpo = await resp.text();
+  if (resp.status >= 300 && resp.status < 400) throw new Error(`${p.nome} redirecionou para ${resp.headers.get("location") ?? "outra página"}: essa URL parece ser o painel, não a API.`);
+  if (!resp.ok) throw new Error(`${p.nome} respondeu ${resp.status}: ${corpo.slice(0, 200)}`);
+  // A API devolve {"id": "..."}; HTML ou JSON sem id quer dizer que nada foi enviado.
+  let id: unknown;
+  try {
+    id = (JSON.parse(corpo) as { id?: unknown }).id;
+  } catch {}
+  if (typeof id !== "string" || !id) throw new Error(`${p.nome} não confirmou o envio (resposta sem id). Confira se a URL é a da API.`);
 }
 
 /** Aviso para todos os usuários do painel (pagamento recebido etc.). */

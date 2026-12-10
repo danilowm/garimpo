@@ -45,7 +45,7 @@ export async function testarIntegracao(g: GrupoId, p: string, emailDoUsuario: st
     }
     if (g === "rastro") return testarProvedorRastro(p, v);
     if (g === "email") {
-      await enviarEmail(emailDoUsuario, "Teste do Garimpo", "<p>Se você recebeu isto, o e-mail está funcionando.</p>");
+      await enviarEmail(emailDoUsuario, "Teste do Garimpo", "<p>Se você recebeu isto, o e-mail está funcionando.</p>", { id: p, valores: v });
       return { ok: true, mensagem: `E-mail de teste enviado para ${emailDoUsuario}.` };
     }
   } catch (e) {

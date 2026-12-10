@@ -186,7 +186,7 @@ Em **Conexões**, cada provedor mostra o endereço para colar no painel dele. Se
 
 ## Esqueci a senha
 
-- Com e-mail (Resend) ligado: **Esqueci a senha** na tela de entrada.
+- Com e-mail (Resend ou MillionSend, na nuvem ou no seu servidor) ligado: **Esqueci a senha** na tela de entrada.
 - Sem e-mail: o link aparece no terminal onde o sistema roda, ou rode `npm run senha`.
 
 ## Comandos

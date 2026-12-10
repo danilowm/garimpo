@@ -69,7 +69,7 @@ export async function pedirNovaSenha(_: Resultado, f: FormData): Promise<Resulta
       return { ok: true, mensagem: "O e-mail ainda não está configurado: o link apareceu no terminal onde o sistema roda. Ou rode npm run senha." };
     }
     console.error("[senha]", e);
-    return { ok: false, mensagem: "Não consegui enviar o e-mail. Confira o Resend em Conexões." };
+    return { ok: false, mensagem: "Não consegui enviar o e-mail. Confira o e-mail em Conexões." };
   }
   return neutro;
 }

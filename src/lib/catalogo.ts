@@ -191,7 +191,7 @@ export const GRUPOS: Grupo[] = [
     id: "email",
     nome: "E-mail",
     pergunta: "Por onde sai o e-mail de recuperar senha?",
-    multiplo: false,
+    multiplo: true,
     provedores: [
       {
         id: "resend",
@@ -201,6 +201,27 @@ export const GRUPOS: Grupo[] = [
         campos: [
           { id: "apiKey", rotulo: "API key", secreto: true, exemplo: "re_…" },
           { id: "remetente", rotulo: "Remetente", tipo: "email", exemplo: "Garimpo <avisos@seudominio.com>", dica: "Domínio verificado no Resend. Para testar: onboarding@resend.dev" },
+        ],
+      },
+      {
+        id: "millionsend",
+        nome: "MillionSend Cloud",
+        resumo: "API igual à do Resend, na nuvem do MillionSend (api.millionsend.com). Mesmos avisos e \"esqueci a senha\".",
+        ondePegar: { texto: "MillionSend → Chaves de API", link: "https://millionsend.com" },
+        campos: [
+          { id: "apiKey", rotulo: "Chave de API", secreto: true, exemplo: "ms_…", dica: "Acesso total ou só envio." },
+          { id: "remetente", rotulo: "Remetente", tipo: "email", exemplo: "Garimpo <avisos@seudominio.com>", dica: "De um domínio verificado no MillionSend (Domínios → Checar DNS)." },
+        ],
+      },
+      {
+        id: "millionsend_self",
+        nome: "MillionSend self-host",
+        resumo: "O MillionSend instalado no seu servidor (envia pelo seu AWS SES). Mesma API, na URL da sua instância.",
+        ondePegar: { texto: "Seu painel do MillionSend → Chaves de API", link: "https://github.com/MillionSend/millionsend/blob/main/SELF_HOSTING.md" },
+        campos: [
+          { id: "url", rotulo: "URL da API", tipo: "url", exemplo: "https://api.seudominio.com", dica: "A API da sua instância (PUBLIC_API_URL), não o painel. No compose padrão é a porta 3001." },
+          { id: "apiKey", rotulo: "Chave de API", secreto: true, exemplo: "ms_…", dica: "Acesso total ou só envio." },
+          { id: "remetente", rotulo: "Remetente", tipo: "email", exemplo: "Garimpo <avisos@seudominio.com>", dica: "De um domínio verificado na sua instância." },
         ],
       },
     ],

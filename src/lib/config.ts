@@ -60,7 +60,7 @@ export async function integracao(g: GrupoId, p: string): Promise<Valores | null>
 
 /** Provedor ativo e os valores dele; null quando nada está ligado. */
 export async function ativo(g: GrupoId): Promise<{ id: string; valores: Valores } | null> {
-  const padrao = GRUPOS.find((x) => x.id === g)!.multiplo ? (g === "rastro" && process.env.RASTRO_TOKEN ? "rastro" : g === "whatsapp" && process.env.WHATSAPP_TOKEN ? "baileys" : g === "voz" && process.env.VOZ_TOKEN ? "local" : null) : GRUPOS.find((x) => x.id === g)!.provedores[0].id;
+  const padrao = GRUPOS.find((x) => x.id === g)!.multiplo ? (g === "rastro" && process.env.RASTRO_TOKEN ? "rastro" : g === "whatsapp" && process.env.WHATSAPP_TOKEN ? "baileys" : g === "voz" && process.env.VOZ_TOKEN ? "local" : g === "email" ? "resend" : null) : GRUPOS.find((x) => x.id === g)!.provedores[0].id;
   const id = (await lerBruto(`ativo.${g}`)) ?? padrao;
   if (!id) return null;
   const valores = await integracao(g, id);
@@ -108,6 +108,8 @@ export async function resumoIntegracoes() {
   for (const g of GRUPOS) {
     r[g.id] = { ativo: ativos.find((a) => a.chave === `ativo.${g.id}`)?.valor ?? null, provedores: {} };
     if (!g.multiplo && linhas.some((l) => l.chave === `integracao.${g.id}.${g.provedores[0].id}`)) r[g.id].ativo = g.provedores[0].id;
+    // E-mail só tinha o Resend (sem a chave ativo.email): quem já tinha salvo continua com ele ligado.
+    if (g.id === "email" && !r[g.id].ativo && linhas.some((l) => l.chave === "integracao.email.resend")) r[g.id].ativo = "resend";
   }
   for (const [g, p] of [["rastro", "rastro"], ["whatsapp", "baileys"], ["voz", "local"]] as [GrupoId, string][]) {
     const amb = doAmbiente(g, p);

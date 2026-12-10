@@ -43,7 +43,8 @@ export async function testarIntegracao(g: GrupoId, p: string, emailDoUsuario: st
       if (s.estado === "fora_do_ar") return { ok: false, mensagem: s.detalhe ?? "Não respondeu." };
       return { ok: true, mensagem: "Chegou ao serviço. Falta conectar o número (QR code em Conversas)." };
     }
-    if (g === "rastro") return testarProvedorRastro(p, v);
+    // await: sem ele, o erro da fonte escapa do try e derruba a página de Conexões.
+    if (g === "rastro") return await testarProvedorRastro(p, v);
     if (g === "email") {
       await enviarEmail(emailDoUsuario, "Teste do Garimpo", "<p>Se você recebeu isto, o e-mail está funcionando.</p>", { id: p, valores: v });
       return { ok: true, mensagem: `E-mail de teste enviado para ${emailDoUsuario}.` };

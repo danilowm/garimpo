@@ -120,7 +120,9 @@ async function buscarGooglePlaces(consulta: string, limite: number, apiKey: stri
   });
   const dados = (await r.json().catch(() => ({}))) as { places?: GooglePlace[]; error?: { message?: string } };
   if (!r.ok) {
-    throw new RastroErro("google_places_erro", dados.error?.message ?? `Google Places respondeu ${r.status}.`, r.status === 429 ? 429 : 502);
+    const msg = dados.error?.message ?? `Google Places respondeu ${r.status}.`;
+    const dica = r.status === 403 ? " Ative a \"Places API (New)\" no projeto da chave (Google Cloud → APIs e serviços) e, se a chave tiver restrição de API, inclua essa API." : "";
+    throw new RastroErro("google_places_erro", msg + dica, r.status === 429 ? 429 : 502);
   }
   const lugares: Lugar[] = (dados.places ?? [])
     .filter((p) => p.displayName?.text)
